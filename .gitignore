@@ -1,0 +1,20 @@
+# your own settings: contact and API keys
+musicaudit.toml
+# databases, reports and previews contain paths and tags from your library
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+apply_preview.csv
+proposals*.csv
+report/
+selftest-result.txt
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/

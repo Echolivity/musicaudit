@@ -1,0 +1,10 @@
+# core
+mutagen>=1.47       # reading/writing FLAC, MP3 (ID3/APEv2) and Opus tags
+numpy>=1.26         # audio maths
+scipy>=1.11         # K-weighting filters and 4x oversampling for true peak
+soundfile>=0.12     # decoding FLAC, MP3 and Opus (bundles libsndfile 1.2 with MP3/Opus support)
+pyloudnorm>=0.1.1   # BS.1770 filter coefficients (the measurement itself is done in musicaudit)
+# optional: BPM / key estimation (`analyze --musical`)
+librosa>=0.10
+# tests
+pytest>=8

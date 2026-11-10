@@ -1,0 +1,71 @@
+# musicaudit configuration. Copy to musicaudit.toml and pass it with --config musicaudit.toml.
+# Every setting is optional: anything you leave out uses the default shown here.
+
+# Keep the database on your SSD (C:), not on a USB drive. It holds the undo snapshots.
+# database = "C:\\MusicAudit\\library.db"     # default: %USERPROFILE%\MusicAudit\library.db
+
+[write]
+# Writes always use a verified temporary copy that is swapped in atomically (there is no in-place mode).
+verify_audio = true            # refuse any write that would change a single byte of audio data
+require_fs_check = true        # `apply --write` needs a passing `check-fs` for the library folder
+fs_check_max_age_days = 30
+id3_v23_separator = "; "       # ID3v2.3 cannot store multiple values; they are joined with this
+convert_old_id3 = false        # ID3v2.2 / ID3v1-only MP3s: true = convert to ID3v2.3 when writing
+
+[analysis]
+jobs = 0                       # 0 = logical CPUs minus one; use fewer if Plex is busy
+                               # each worker needs up to ~350 MB for 24/96 files
+musical = false                # BPM/key estimation; or pass --musical
+spectral_check = true          # frequency-cutoff heuristic on FLAC files (report only, never tags)
+chunk_seconds = 10             # lower this if memory is tight
+
+[providers]
+contact = "https://github.com/your-name"   # MusicBrainz asks for a contact URL or e-mail
+acoustid_key = ""              # or set ACOUSTID_API_KEY; also needs fpcalc.exe on PATH
+fpcalc = "fpcalc"
+cache_days = 90
+negative_cache_days = 14
+
+[providers.rate_limits]        # requests per second
+"musicbrainz.org" = 1.0
+"api.acoustid.org" = 3.0
+"lrclib.net" = 2.0
+"coverartarchive.org" = 2.0
+
+[musicbrainz]
+enabled = true
+acoustid_fallback = true       # fingerprint albums the name search cannot identify
+genre_suggestions = true       # proposed as suggestions; never eligible by default (see below)
+
+[artwork]
+mode = "folder"                # folder (cover.jpg) | embed | both | none
+sizes = ["1200", "500"]        # thumbnails only; original uploads are never downloaded
+max_bytes = 3000000
+
+[lyrics]
+enabled = true                 # used when you run `recommend --lyrics`
+plain_fallback = true          # save plain .txt when no synced lyrics exist
+
+[loudness]
+replaygain = true
+opus_r128 = false              # R128 tags in Opus files reportedly disturb Plexamp's loudness leveling
+dr = true
+lra = true
+true_peak = true
+album_gain_tolerance_db = 0.1  # existing values closer than this count as "the same"
+
+# A proposal at or above its category's threshold becomes "eligible".
+# Eligible proposals are only written after `approve --eligible` or approval in the CSV.
+# Conflicts with existing values are never eligible. Above 1.0 = always review individually.
+[approval.min_confidence]
+"musicbrainz" = 0.90
+"musicbrainz.genre" = 1.01
+"loudness.replaygain" = 0.99
+"loudness.r128" = 0.99
+"loudness.dr" = 0.99
+"loudness.lra" = 0.99
+"loudness.truepeak" = 0.99
+"analysis.bpm" = 0.80
+"analysis.key" = 0.75
+"artwork" = 0.90
+"lyrics" = 0.85
