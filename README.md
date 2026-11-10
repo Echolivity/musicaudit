@@ -1,21 +1,52 @@
+<div align="center">
+
 # musicaudit
 
-Audit and carefully improve the tags of a large FLAC, MP3 and Opus music collection: MusicBrainz matching,
-cover art, ReplayGain 2.0 / EBU R128 loudness, dynamic range, BPM and key, and lyrics. Built for libraries played with
-foobar2000 and Plex/Plexamp, and designed around one rule: **nothing touches your music until you explicitly approve
-and apply it, and every write can be undone exactly.**
+### Audit your music library. Fix metadata safely. Keep every change reversible.
 
-It works in three stages:
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-82%20passing-brightgreen)](tests/)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#install)
 
-| Stage | Commands | Writes to your music? |
-|---|---|---|
-| DISCOVER | `check-fs`, `scan`, `analyze`, `audit`, `report` | Never |
-| RECOMMEND | `recommend`, `review export/import`, `approve`, `reject`, `rules` | Never |
-| APPLY | `apply --write`, `restore --run N --write` | Only approved proposals, with an exact undo |
+**FLAC · MP3 · Opus** &nbsp; | &nbsp; **MusicBrainz · ReplayGain 2.0 · EBU R128** &nbsp; | &nbsp; **foobar2000 · Plex**
 
-It has been used on a real Windows library of about 230,000 tracks in 18,500 albums: about 70 % of the albums were
-matched on MusicBrainz, and around 400,000 empty fields (MusicBrainz IDs, original dates, track totals, album artists)
-were filled without changing any existing value.
+[Get started](#quick-start) · [Commands](#commands) · [How proposals work](#how-proposals-work) · [Safety](#safety-and-recovery)
+
+</div>
+
+---
+
+## Your library, under control
+
+musicaudit audits and improves metadata across large music collections. It combines MusicBrainz matching, cover art, loudness and dynamic-range analysis, BPM and key estimation, and optional lyrics lookup.
+
+**Your music is never changed without explicit approval. Every write is journalled and can be restored exactly.**
+
+| Stage | What happens | Writes to your music? |
+|---|---|:---:|
+| **1 · DISCOVER** | Scan tags, inspect audio, audit and report | No |
+| **2 · RECOMMEND** | Generate proposals; review, approve or reject | No |
+| **3 · APPLY** | Apply approved changes; restore any run | Only on explicit write |
+
+### Built for real-world libraries
+
+Used on a Windows collection of approximately **230,000 tracks across 18,500 albums**. In that run, around 70% of albums matched MusicBrainz and approximately 400,000 empty metadata fields were populated without overwriting existing values.
+
+### At a glance
+
+| Capability | Included |
+|---|---|
+| Audio formats | FLAC, MP3, Opus |
+| Metadata | MusicBrainz IDs, dates, album artists, track totals, multi-value and custom tags |
+| Audio analysis | ReplayGain 2.0, EBU R128 loudness, true peak, LRA, dynamic range |
+| Music analysis | BPM and key estimation (optional) |
+| Artwork and lyrics | Cover Art Archive; optional LRCLIB |
+| Safety | Read-only discovery, explicit approvals, write journal, exact restore |
+| Scale | Incremental scans and resumable analysis |
+
+> **Safety first:** bulk approval is limited to eligible proposals; conflicting non-empty values are never silently overwritten. Writes use verification, snapshots and a journal. Restore returns the original tags and audio bytes.
+
 
 ## Install
 
