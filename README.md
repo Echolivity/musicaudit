@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/musicaudit-mark.svg" alt="musicaudit logo" width="112" height="112">
+
 # musicaudit
 
 ### Audit your music library. Fix metadata safely. Keep every change reversible.
