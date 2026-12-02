@@ -1,54 +1,65 @@
 <div align="center">
 
-<img src="assets/musicaudit-mark.svg" alt="musicaudit logo" width="112" height="112">
+<img src="assets/musicaudit-mark.svg" alt="musicaudit logo" width="104" height="104">
 
 # musicaudit
 
-### Audit your music library. Fix metadata safely. Keep every change reversible.
+### Your music library. Audited, understood, and repaired — safely.
+
+A serious, reversible toolkit for FLAC, MP3 and Opus collections.
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-82%20passing-brightgreen)](tests/)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#install)
 
-**FLAC · MP3 · Opus** &nbsp; | &nbsp; **MusicBrainz · ReplayGain 2.0 · EBU R128** &nbsp; | &nbsp; **foobar2000 · Plex**
+**FLAC · MP3 · Opus** &nbsp; | &nbsp; **MusicBrainz · ReplayGain 2.0 · EBU R128**
 
-[Get started](#quick-start) · [Commands](#commands) · [How proposals work](#how-proposals-work) · [Safety](#safety-and-recovery)
+[Quick start](#quick-start) · [Commands](#commands) · [Safety](#data-protection) · [Limitations](#known-limitations)
 
 </div>
 
----
+<p align="center">
+  <img src="assets/musicaudit-hero.svg" alt="musicaudit — audit your music library and repair metadata safely" width="100%">
+</p>
 
 ## Your library, under control
 
-musicaudit audits and improves metadata across large music collections. It combines MusicBrainz matching, cover art, loudness and dynamic-range analysis, BPM and key estimation, and optional lyrics lookup.
+musicaudit combines metadata auditing, MusicBrainz matching, cover art, loudness and dynamic-range analysis, BPM and key estimation, and optional lyrics lookup. It is built for large collections — and designed so that automation never means surrendering control.
 
-**Your music is never changed without explicit approval. Every write is journalled and can be restored exactly.**
+<p align="center">
+  <img src="assets/musicaudit-workflow.svg" alt="Discover, recommend, and apply workflow" width="100%">
+</p>
 
-| Stage | What happens | Writes to your music? |
+### Three stages. No surprises.
+
+| Stage | What happens | Does it change your music? |
 |---|---|:---:|
-| **1 · DISCOVER** | Scan tags, inspect audio, audit and report | No |
-| **2 · RECOMMEND** | Generate proposals; review, approve or reject | No |
-| **3 · APPLY** | Apply approved changes; restore any run | Only on explicit write |
+| **01 · Discover** | Read tags, inspect audio, build an inventory and report | <strong>No — read-only</strong> |
+| **02 · Recommend** | Generate evidence-backed proposals for your review | <strong>No — read-only</strong> |
+| **03 · Apply** | Write only approved changes, with snapshots and a journal | <strong>Only with explicit write</strong> |
 
-### Built for real-world libraries
+**A proposal is not a write.** Conflicting non-empty values are never silently overwritten. Every write is verified and journalled; restores are designed to return the original metadata exactly.
 
-Used on a Windows collection of approximately **230,000 tracks across 18,500 albums**. In that run, around 70% of albums matched MusicBrainz and approximately 400,000 empty metadata fields were populated without overwriting existing values.
+### Proven on a large collection
 
-### At a glance
+Used on a Windows library of approximately **230,000 tracks across 18,500 albums**. In that run, around 70% of albums matched MusicBrainz and approximately 400,000 empty metadata fields were populated without overwriting existing values.
 
-| Capability | Included |
+### Feature set
+
+| Area | Capabilities |
 |---|---|
-| Audio formats | FLAC, MP3, Opus |
-| Metadata | MusicBrainz IDs, dates, album artists, track totals, multi-value and custom tags |
-| Audio analysis | ReplayGain 2.0, EBU R128 loudness, true peak, LRA, dynamic range |
-| Music analysis | BPM and key estimation (optional) |
+| Metadata | MusicBrainz IDs, release dates, album artists, track totals, multi-value and custom tags |
+| Audio | ReplayGain 2.0, EBU R128 loudness, true peak, LRA and dynamic range |
+| Music | Optional BPM and key estimation |
 | Artwork and lyrics | Cover Art Archive; optional LRCLIB |
-| Safety | Read-only discovery, explicit approvals, write journal, exact restore |
-| Scale | Incremental scans and resumable analysis |
+| Operations | Incremental scans, resumable analysis, CSV review and reports |
+| Protection | Read-only discovery, explicit approvals, verified atomic writes, journal and restore |
 
-> **Safety first:** bulk approval is limited to eligible proposals; conflicting non-empty values are never silently overwritten. Writes use verification, snapshots and a journal. Restore returns the original tags and audio bytes.
+> [!IMPORTANT]
+> **Before the first write:** back up your music, run `selftest` on each music drive, then run `check-fs`. Start with a small write batch and inspect the result.
 
+---
 
 ## Install
 
